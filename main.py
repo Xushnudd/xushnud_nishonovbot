@@ -60,4 +60,7 @@ def home():
     return "ok", 200
 
 if __name__ == "__main__":
-    app.run()
+    if os.getenv("RUN_MODE") == "webhook":
+        app.run()
+    else:
+        bot.infinity_polling()
